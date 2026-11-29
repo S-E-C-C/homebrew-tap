@@ -3,7 +3,7 @@
 # scripts/verify-asset.sh, scripts/bump-cask.sh (end-to-end against a stubbed gh / curl and a throwaway git repo)
 # and the wiring of .github/workflows/bump-cask.yml.
 # Vectors: tests/canonical-version-vectors.tsv — a byte-identical copy of
-# Sources/usagecore-tests/Fixtures/canonical-version-vectors.tsv in F-e-u-e-r/ai-pet-usage (sha256 pinned below).
+# Sources/usagecore-tests/Fixtures/canonical-version-vectors.tsv in S-E-C-C/ai-pet-usage (sha256 pinned below).
 # Run: bash scripts/test-bump.sh   (exit 0 = all pass)
 set -uo pipefail
 export LC_ALL=C
@@ -158,12 +158,12 @@ check "A H11 legacy->canonical changes exactly three stanza lines" \
 check "A H11 version line" "$(grep -c '^  version "0.1.0-beta.1"$' "$TMP/caskA.rb")" 1
 check "A H11 sha256 line" "$(grep -c "^  sha256 \"$SHA_A\"$" "$TMP/caskA.rb")" 1
 check "A H11 url migrated to the canonical template" \
-    "$(grep -cF '  url "https://github.com/F-e-u-e-r/ai-pet-usage/releases/download/v#{version}/AI-Pet-Usage-v#{version}-arm64.zip",' "$TMP/caskA.rb")" 1
+    "$(grep -cF '  url "https://github.com/S-E-C-C/ai-pet-usage/releases/download/v#{version}/AI-Pet-Usage-v#{version}-arm64.zip",' "$TMP/caskA.rb")" 1
 check "A H11 no legacy alpha-v left" "$(grep -c 'alpha-v' "$TMP/caskA.rb")" 0
-check "A H11 verified: stanza untouched" "$(grep -cF '      verified: "github.com/F-e-u-e-r/ai-pet-usage/"' "$TMP/caskA.rb")" 1
+check "A H11 verified: stanza untouched" "$(grep -cF '      verified: "github.com/S-E-C-C/ai-pet-usage/"' "$TMP/caskA.rb")" 1
 urlA_line="$(grep -E '^  url "' "$TMP/caskA.rb")"; urlA="${urlA_line#  url \"}"; urlA="${urlA%\",}"
 check "A H10 interpolated URL is mechanically derived from the tag" "${urlA//\#\{version\}/0.1.0-beta.1}" \
-    "https://github.com/F-e-u-e-r/ai-pet-usage/releases/download/v0.1.0-beta.1/AI-Pet-Usage-v0.1.0-beta.1-arm64.zip"
+    "https://github.com/S-E-C-C/ai-pet-usage/releases/download/v0.1.0-beta.1/AI-Pet-Usage-v0.1.0-beta.1-arm64.zip"
 bash "$UPD" --check "$TMP/caskA.rb" 0.1.0-beta.1 "$SHA_A"; check "A H13 --check after migration is current" "$?" 0
 cp "$TMP/caskA.rb" "$TMP/caskA.again.rb"
 bash "$UPD" "$TMP/caskA.again.rb" 0.1.0-beta.1 "$SHA_A"
@@ -185,19 +185,19 @@ check "B H11 canonical->canonical changes exactly two stanza lines" \
 check "B H11 version line" "$(grep -c '^  version "0.1.0-beta.2"$' "$TMP/caskB.rb")" 1
 check "B H11 sha256 line" "$(grep -c "^  sha256 \"$SHA_B\"$" "$TMP/caskB.rb")" 1
 check "B H11 url template unchanged (still canonical)" \
-    "$(grep -cF '  url "https://github.com/F-e-u-e-r/ai-pet-usage/releases/download/v#{version}/AI-Pet-Usage-v#{version}-arm64.zip",' "$TMP/caskB.rb")" 1
+    "$(grep -cF '  url "https://github.com/S-E-C-C/ai-pet-usage/releases/download/v#{version}/AI-Pet-Usage-v#{version}-arm64.zip",' "$TMP/caskB.rb")" 1
 check "B H11 no alpha-v reappears" "$(grep -c 'alpha-v' "$TMP/caskB.rb")" 0
-check "B H11 verified: stanza untouched" "$(grep -cF '      verified: "github.com/F-e-u-e-r/ai-pet-usage/"' "$TMP/caskB.rb")" 1
+check "B H11 verified: stanza untouched" "$(grep -cF '      verified: "github.com/S-E-C-C/ai-pet-usage/"' "$TMP/caskB.rb")" 1
 bash "$UPD" --check "$TMP/caskB.rb" 0.1.0-beta.2 "$SHA_B"; check "B H13 --check after bump is current" "$?" 0
 # H14: a stable (no-prerelease) canonical version is also a canonical->canonical bump and keeps the v#{version} template.
 bash "$UPD" "$TMP/caskB.rb" 0.1.0 "$SHA_A"; check "B H14 stable rewrite exit" "$?" 0
 check "B H14 stable version line" "$(grep -c '^  version "0.1.0"$' "$TMP/caskB.rb")" 1
 check "B H14 stable sha256 line" "$(grep -c "^  sha256 \"$SHA_A\"$" "$TMP/caskB.rb")" 1
 check "B H14 stable url line is the canonical template" \
-    "$(grep -cF '  url "https://github.com/F-e-u-e-r/ai-pet-usage/releases/download/v#{version}/AI-Pet-Usage-v#{version}-arm64.zip",' "$TMP/caskB.rb")" 1
+    "$(grep -cF '  url "https://github.com/S-E-C-C/ai-pet-usage/releases/download/v#{version}/AI-Pet-Usage-v#{version}-arm64.zip",' "$TMP/caskB.rb")" 1
 stable_url_line="$(grep -E '^  url "' "$TMP/caskB.rb")"; stable_url="${stable_url_line#  url \"}"; stable_url="${stable_url%\",}"
 check "B H14 stable interpolated URL (read back from the rewritten file)" "${stable_url//\#\{version\}/0.1.0}" \
-    "https://github.com/F-e-u-e-r/ai-pet-usage/releases/download/v0.1.0/AI-Pet-Usage-v0.1.0-arm64.zip"
+    "https://github.com/S-E-C-C/ai-pet-usage/releases/download/v0.1.0/AI-Pet-Usage-v0.1.0-arm64.zip"
 bash "$UPD" --check "$TMP/caskB.rb" 0.1.0 "$SHA_A"; check "B H13 --check after the stable rewrite is current" "$?" 0
 
 # -- The real production cask stays rewritable, in WHATEVER state it currently is --------------------------------------
@@ -207,7 +207,7 @@ bash "$UPD" --check "$TMP/caskB.rb" 0.1.0 "$SHA_A"; check "B H13 --check after t
 cp "$CASK" "$TMP/real.rb"
 bash "$UPD" "$TMP/real.rb" 0.1.0-beta.1 "$SHA_A"; check "real production cask is update-cask-rewritable" "$?" 0
 check "real cask ends on the canonical url template" \
-    "$(grep -cF '  url "https://github.com/F-e-u-e-r/ai-pet-usage/releases/download/v#{version}/AI-Pet-Usage-v#{version}-arm64.zip",' "$TMP/real.rb")" 1
+    "$(grep -cF '  url "https://github.com/S-E-C-C/ai-pet-usage/releases/download/v#{version}/AI-Pet-Usage-v#{version}-arm64.zip",' "$TMP/real.rb")" 1
 check "real cask has no alpha-v after a rewrite" "$(grep -c 'alpha-v' "$TMP/real.rb")" 0
 
 # -- Guards: bad args leave the cask untouched (exit 2); the oracle is state-independent -------------------------------
@@ -218,7 +218,7 @@ for badargs in "v0.1.0-beta.1|$SHA_A" "0.1.0-beta.0|$SHA_A" "alpha-v0.4.0|$SHA_A
     bash "$UPD" "$TMP/guard.rb" "$v" "$s" 2>/dev/null; check "update-cask rejects [$badargs]" "$?" 2
 done
 if cmp -s "$TMP/guard.orig" "$TMP/guard.rb"; then ok; else bad "rejected update-cask runs must leave the cask untouched"; fi
-printf 'cask "x" do\n  version "1"\n  version "2"\n  sha256 "%s"\n  url "https://github.com/F-e-u-e-r/ai-pet-usage/releases/download/x",\nend\n' "$SHA_A" > "$TMP/dup.rb"
+printf 'cask "x" do\n  version "1"\n  version "2"\n  sha256 "%s"\n  url "https://github.com/S-E-C-C/ai-pet-usage/releases/download/x",\nend\n' "$SHA_A" > "$TMP/dup.rb"
 cp "$TMP/dup.rb" "$TMP/dup.orig"
 bash "$UPD" "$TMP/dup.rb" 0.1.0 "$SHA_A" 2>/dev/null; check "update-cask refuses duplicate target lines" "$?" 2
 if cmp -s "$TMP/dup.rb" "$TMP/dup.orig"; then ok; else bad "duplicate-line refusal modified the file"; fi
@@ -317,7 +317,7 @@ case "$1 $2" in
             prev="$a"
         done
         jq -c ".[:$limit]" "$E2E_STATE/releases.json" ;;
-    "api repos/F-e-u-e-r/ai-pet-usage/releases/tags/"*) cat "$E2E_STATE/release.json" ;;
+    "api repos/S-E-C-C/ai-pet-usage/releases/tags/"*) cat "$E2E_STATE/release.json" ;;
     *) exit 3 ;;
 esac
 STUB
@@ -374,11 +374,11 @@ asset_json v0.1.0-beta.1 "sha256:$B1" > "$E2E/state/release.json"
 e2e
 check "E2E first canonical bump: exit, one download, one commit, pushed" "$rc|$curls|$commits|$synced" "0|1|2|yes"
 check "E2E first canonical bump: download URL derived from the tag" "$(grep '^curl ' "$E2E/state/calls.log")" \
-    "curl https://github.com/F-e-u-e-r/ai-pet-usage/releases/download/v0.1.0-beta.1/AI-Pet-Usage-v0.1.0-beta.1-arm64.zip"
+    "curl https://github.com/S-E-C-C/ai-pet-usage/releases/download/v0.1.0-beta.1/AI-Pet-Usage-v0.1.0-beta.1-arm64.zip"
 check "E2E first canonical bump: cask version" "$(cask_line version)" '  version "0.1.0-beta.1"'
 check "E2E first canonical bump: cask sha256 = verified download" "$(cask_line sha256)" "  sha256 \"$B1\""
 check "E2E first canonical bump: cask url template" "$(cask_line url)" \
-    '  url "https://github.com/F-e-u-e-r/ai-pet-usage/releases/download/v#{version}/AI-Pet-Usage-v#{version}-arm64.zip",'
+    '  url "https://github.com/S-E-C-C/ai-pet-usage/releases/download/v#{version}/AI-Pet-Usage-v#{version}-arm64.zip",'
 check "E2E first canonical bump: commit message" "$(git -C "$E2E/tap" log -1 --format=%s)" "ai-pet-usage 0.1.0-beta.1"
 
 e2e
@@ -438,9 +438,9 @@ if command -v brew >/dev/null 2>&1; then
     if HOMEBREW_NO_AUTO_UPDATE=1 brew ruby -e '
         require "cask/dsl/version"
         v = Cask::DSL::Version.new("0.1.0-beta.1")
-        url = "https://github.com/F-e-u-e-r/ai-pet-usage/releases/download/v#{v}/AI-Pet-Usage-v#{v}-arm64.zip"
+        url = "https://github.com/S-E-C-C/ai-pet-usage/releases/download/v#{v}/AI-Pet-Usage-v#{v}-arm64.zip"
         ok = !v.latest? && "v#{v}" == "v0.1.0-beta.1" &&
-             url == "https://github.com/F-e-u-e-r/ai-pet-usage/releases/download/v0.1.0-beta.1/AI-Pet-Usage-v0.1.0-beta.1-arm64.zip" &&
+             url == "https://github.com/S-E-C-C/ai-pet-usage/releases/download/v0.1.0-beta.1/AI-Pet-Usage-v0.1.0-beta.1-arm64.zip" &&
              ("0.4.0" == v) == false
         exit(ok ? 0 : 1)' >/dev/null 2>&1; then ok; else bad "H15 Cask::DSL::Version semantics for 0.1.0-beta.1"; fi
 else

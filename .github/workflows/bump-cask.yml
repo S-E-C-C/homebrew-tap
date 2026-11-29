@@ -1,7 +1,7 @@
 # Tap-local auto-bump for the ai-pet-usage cask, using THIS repo's own GITHUB_TOKEN (no cross-repo token).
 # The procedure lives in scripts/bump-cask.sh (tested end-to-end by scripts/test-bump.sh); summary:
 #
-# Selection (scripts/select-release.jq; contract = docs/release/VERSIONING.md in F-e-u-e-r/ai-pet-usage):
+# Selection (scripts/select-release.jq; contract = docs/release/VERSIONING.md in S-E-C-C/ai-pet-usage):
 # the highest canonical release whose channel is beta, rc or stable (alpha excluded), by canonical semantic
 # ordering — never publication time or string order. Legacy alpha-v* tags are never selected; with no
 # eligible canonical release the cask is left unchanged (no fallback).

@@ -6,7 +6,7 @@
 #                                                           three lines, 1 if a rewrite is needed
 #
 # <version> is the canonical display version (the tag without "v", e.g. 0.1.0-beta.1 — see
-# docs/release/VERSIONING.md in F-e-u-e-r/ai-pet-usage); <sha256> is 64 lowercase hex characters.
+# docs/release/VERSIONING.md in S-E-C-C/ai-pet-usage); <sha256> is 64 lowercase hex characters.
 # The url line always becomes the canonical template, so the first canonical bump migrates the legacy
 # alpha-v#{version} URL in the same commit as the version and sha256. The template uses the raw
 # #{version} only: Cask::DSL::Version#patch would split 0.1.0-beta.1 into "0-beta".
@@ -17,7 +17,7 @@
 set -euo pipefail
 export LC_ALL=C
 
-URL_LINE='  url "https://github.com/F-e-u-e-r/ai-pet-usage/releases/download/v#{version}/AI-Pet-Usage-v#{version}-arm64.zip",'
+URL_LINE='  url "https://github.com/S-E-C-C/ai-pet-usage/releases/download/v#{version}/AI-Pet-Usage-v#{version}-arm64.zip",'
 VERSION_RE='^(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})(-(alpha|beta|rc)\.([1-9][0-9]{0,8}))?$'
 
 die() {
@@ -77,7 +77,7 @@ counts="$(ruby -rripper -e '
 read -r n_version n_sha n_url <<< "$counts"
 t_version=$(grep -cE '^  version "[^"]*"$' "$cask" || true)
 t_sha=$(grep -cE '^  sha256 "[^"]*"$' "$cask" || true)
-t_url=$(grep -cE '^  url "https://github\.com/F-e-u-e-r/ai-pet-usage/releases/download/[^"]*",$' "$cask" || true)
+t_url=$(grep -cE '^  url "https://github\.com/S-E-C-C/ai-pet-usage/releases/download/[^"]*",$' "$cask" || true)
 if [ "$n_version $n_sha $n_url $t_version $t_sha $t_url" != "1 1 1 1 1 1" ]; then
     die "expected exactly one version / sha256 / url stanza in the rewritable form (stanzas $n_version / $n_sha / $n_url, rewritable $t_version / $t_sha / $t_url)"
 fi
@@ -97,7 +97,7 @@ trap 'rm -f "$tmp"' EXIT
 awk -v ver="$want_version" -v sha="$want_sha" -v url="$URL_LINE" '
     /^  version "[^"]*"$/ { print ver; next }
     /^  sha256 "[^"]*"$/ { print sha; next }
-    /^  url "https:\/\/github\.com\/F-e-u-e-r\/ai-pet-usage\/releases\/download\/[^"]*",$/ { print url; next }
+    /^  url "https:\/\/github\.com\/S-E-C-C\/ai-pet-usage\/releases\/download\/[^"]*",$/ { print url; next }
     { print }
 ' "$cask" > "$tmp"
 ruby -c "$tmp" >/dev/null 2>&1 || die "rewritten cask is not valid Ruby; $cask left untouched"
