@@ -3,11 +3,11 @@ cask "ai-pet-usage" do
   version "0.1.0-beta.1"
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
 
-  url "https://github.com/F-e-u-e-r/ai-pet-usage/releases/download/v#{version}/AI-Pet-Usage-v#{version}-arm64.zip",
-      verified: "github.com/F-e-u-e-r/ai-pet-usage/"
+  url "https://github.com/S-E-C-C/ai-pet-usage/releases/download/v#{version}/AI-Pet-Usage-v#{version}-arm64.zip",
+      verified: "github.com/S-E-C-C/ai-pet-usage/"
   name "AI Pet Usage"
   desc "Menu bar pet that reacts to AI usage"
-  homepage "https://github.com/F-e-u-e-r/ai-pet-usage"
+  homepage "https://github.com/S-E-C-C/ai-pet-usage"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma

@@ -1,5 +1,5 @@
 # Canonical release selection for the ai-pet-usage cask.
-# Normative contract: docs/release/VERSIONING.md in F-e-u-e-r/ai-pet-usage (tag grammar and ordering)
+# Normative contract: docs/release/VERSIONING.md in S-E-C-C/ai-pet-usage (tag grammar and ordering)
 # plus the owner's main-cask channel policy (beta / rc / stable; alpha excluded).
 #
 #   jq -r --arg mode select -f scripts/select-release.jq releases.json

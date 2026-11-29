@@ -1,10 +1,10 @@
-# F-e-u-e-r/homebrew-tap
+# S-E-C-C/homebrew-tap
 
-Homebrew tap for [AI Pet Usage](https://github.com/F-e-u-e-r/ai-pet-usage) — a
+Homebrew tap for [AI Pet Usage](https://github.com/S-E-C-C/ai-pet-usage) — a
 macOS menu-bar desktop pet that reacts to your AI usage.
 
 ```bash
-brew install --cask F-e-u-e-r/tap/ai-pet-usage
+brew install --cask S-E-C-C/tap/ai-pet-usage
 ```
 
 - **Apple Silicon only.** Intel Macs: build from source (see the project README).
@@ -19,7 +19,7 @@ Update: `brew upgrade --cask ai-pet-usage` · Uninstall: `brew uninstall --cask 
 
 The app's in-app updater reads GitHub Releases directly, so a fresh release can be
 ahead of `brew upgrade` until this cask is bumped. Release tags follow the canonical
-grammar in the app repo's [`docs/release/VERSIONING.md`](https://github.com/F-e-u-e-r/ai-pet-usage/blob/main/docs/release/VERSIONING.md)
+grammar in the app repo's [`docs/release/VERSIONING.md`](https://github.com/S-E-C-C/ai-pet-usage/blob/main/docs/release/VERSIONING.md)
 (`vX.Y.Z-alpha.N`, `vX.Y.Z-beta.N`, `vX.Y.Z-rc.N`, `vX.Y.Z`). Tags are immutable, so a
 mistaken tag burns that version number. Publish in this order:
 
@@ -32,7 +32,7 @@ mistaken tag burns that version number. Publish in this order:
    `sha256` and `url` immediately (otherwise it auto-bumps within ~6h). The cask tracks the
    highest canonical **beta / rc / stable** release by version order; alpha releases and the
    retired `alpha-v*` tags are never selected.
-4. `brew style Casks/ai-pet-usage.rb`, then smoke-test `brew install --cask F-e-u-e-r/tap/ai-pet-usage`.
+4. `brew style Casks/ai-pet-usage.rb`, then smoke-test `brew install --cask S-E-C-C/tap/ai-pet-usage`.
 
 `bash scripts/test-bump.sh` tests the selector, the asset and digest extraction, the cask rewrite, the download
 check and the whole bump (`scripts/bump-cask.sh`, end-to-end against a stubbed `gh` / `curl` and a throwaway git

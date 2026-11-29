@@ -2,7 +2,7 @@
 # The ai-pet-usage cask bump, run by .github/workflows/bump-cask.yml. A script (not inline workflow YAML) so its whole
 # behavior is testable: scripts/test-bump.sh runs it end-to-end against a stubbed gh / curl and a throwaway git repo.
 #
-#   bump-cask.sh        env: REPO (default F-e-u-e-r/ai-pet-usage), CASK (default Casks/ai-pet-usage.rb),
+#   bump-cask.sh        env: REPO (default S-E-C-C/ai-pet-usage), CASK (default Casks/ai-pet-usage.rb),
 #                            RUNNER_TEMP (scratch; falls back to TMPDIR, then /tmp); run from the tap's checkout
 #
 # Selection (select-release.jq; contract = docs/release/VERSIONING.md in the app repo): the highest canonical
@@ -17,7 +17,7 @@ set -euo pipefail
 export LC_ALL=C
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-REPO="${REPO:-F-e-u-e-r/ai-pet-usage}"
+REPO="${REPO:-S-E-C-C/ai-pet-usage}"
 CASK="${CASK:-Casks/ai-pet-usage.rb}"
 WORK="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/bump.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
